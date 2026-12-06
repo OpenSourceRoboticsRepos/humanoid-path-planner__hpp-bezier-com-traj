@@ -4,23 +4,23 @@ year: 2018
 repo: humanoid-path-planner__hpp-bezier-com-traj
 url: https://github.com/humanoid-path-planner/hpp-bezier-com-traj
 commit: 3d20cac
-paper: CROC: Convex Resolution of Centroidal Dynamics Trajectories to Provide a Feasibility Criterion for the Multi Contact Planning Problem
+paper: "CROC: Convex Resolution of Centroidal Dynamics Trajectories to Provide a Feasibility Criterion for the Multi Contact Planning Problem"
 languages: C++, Python
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/croc_bench.cpp, docker/CMakeLists.txt, docker/readme_example.py
 base_image: ubuntu:22.04 (+ robotpkg apt binaries of hpp-centroidal-dynamics 9.0.2, ndcurves 2.3.0, eigenpy 3.13.0, jrl-cmakemodules)
-gpu_required: no
+gpu_required: "no"
 data: synthetic (random 3-phase biped contact transitions, flat and tilted/non-coplanar)
 demo: ctest (3 C++ unit tests + Python binding test), README zero-step-capturability example, and a random contact-transition benchmark of CROC (discretized QP / continuous QP / continuous GLPK LP) vs a quasi-static criterion with a-posteriori dense validity check
 run_command: docker build --progress=plain -t osrr/humanoid-path-planner__hpp-bezier-com-traj:demo . && docker run --rm --name osrr_croc osrr/humanoid-path-planner__hpp-bezier-com-traj:demo
 result: success
-result_detail: ctest 4/4 passed; README example PASS; 5000 random transitions: CROC feasible 92.1% (QS 86.2%), 100% of continuous-CROC trajectories valid on a 5 ms check, 0.09 ms per QP and 1.09 ms per full test incl. H,h (paper 0.3 ms / 1.7 ms); paper's planning/HRP-2 success rates and non-linear-solver comparison not reproducible
+result_detail: "ctest 4/4 passed; README example PASS; 5000 random transitions: CROC feasible 92.1% (QS 86.2%), 100% of continuous-CROC trajectories valid on a 5 ms check, 0.09 ms per QP and 1.09 ms per full test incl. H,h (paper 0.3 ms / 1.7 ms); paper's planning/HRP-2 success rates and non-linear-solver comparison not reproducible"
 fixes: build this checkout against robotpkg jammy binaries instead of the README's Ubuntu 14.04 / gitlab instructions; enable USE_GLPK and Python bindings; benchmark needs -DUSE_GLPK_SOLVER=1 to see SOLVER_GLPK in the installed headers
 image_size: 1.51 GB
 build_minutes: 8
 work_minutes: 35
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary

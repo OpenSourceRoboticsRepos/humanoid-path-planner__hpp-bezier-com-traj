@@ -45,3 +45,10 @@ docker build --progress=plain -t osrr/humanoid-path-planner__hpp-bezier-com-traj
 docker run --rm --name osrr_croc osrr/humanoid-path-planner__hpp-bezier-com-traj:demo
 docker run --rm -e BENCH_N=5000 osrr/humanoid-path-planner__hpp-bezier-com-traj:demo
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/humanoid-path-planner__hpp-bezier-com-traj:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/humanoid-path-planner__hpp-bezier-com-traj:demo osrr/humanoid-path-planner__hpp-bezier-com-traj:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).

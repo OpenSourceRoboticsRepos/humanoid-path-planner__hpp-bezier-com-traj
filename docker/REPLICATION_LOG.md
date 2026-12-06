@@ -134,7 +134,8 @@ Comparison with the paper:
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/IROS/2018/repos/humanoid-path-planner__hpp-bezier-com-traj
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/humanoid-path-planner__hpp-bezier-com-traj.git
+cd humanoid-path-planner__hpp-bezier-com-traj
 docker build --progress=plain -t osrr/humanoid-path-planner__hpp-bezier-com-traj:demo .
 docker run --rm --name osrr_croc osrr/humanoid-path-planner__hpp-bezier-com-traj:demo
 docker run --rm osrr/humanoid-path-planner__hpp-bezier-com-traj:demo /croc/build/docker/croc_bench 5000 1
